@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПРОСТРАНСТВО | Ремонт квартир под ключ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stroy: { dark: '#111111', gray: '#1a1a1a', light: '#f5f5f5', accent: '#FFB800', accentHover: '#E6A600' }
+                    },
+                    fontFamily: { sans: ['Golos Text', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Golos Text', sans-serif; background-color: #111111; color: #f5f5f5; }
+        .clip-path-slant { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        /* SPA Анимация */
+        .page-view { display: none; opacity: 0; transition: opacity 0.3s ease; }
+        .page-view.active { display: block; opacity: 1; }
+        /* Темная карта */
+        .dark-map iframe { filter: grayscale(100%) invert(90%) contrast(80%); }
+    </style>
+</head>
+<body class="antialiased selection:bg-stroy-accent selection:text-black flex flex-col min-h-screen">
+
+    <!-- Navbar (Сквозной) -->
+    <nav class="fixed w-full z-50 bg-stroy-dark/95 backdrop-blur-md border-b border-gray-800 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('page-home')">
+                    <div class="w-10 h-10 bg-stroy-accent flex items-center justify-center font-bold text-stroy-dark text-xl leading-none">ПР</div>
+                    <div class="font-bold text-2xl tracking-widest uppercase">Пространство</div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigate('page-home')" class="nav-link text-stroy-accent transition font-medium text-sm uppercase tracking-wide" data-target="page-home">Главная</button>
+                    <button onclick="navigate('page-approach')" class="nav-link text-gray-400 hover:text-white transition font-medium text-sm uppercase tracking-wide" data-target="page-approach">Подход</button>
+                    <button onclick="navigate('page-portfolio')" class="nav-link text-gray-400 hover:text-white transition font-medium text-sm uppercase tracking-wide" data-target="page-portfolio">Объекты</button>
+                    <button onclick="navigate('page-contacts')" class="nav-link text-gray-400 hover:text-white transition font-medium text-sm uppercase tracking-wide" data-target="page-contacts">Контакты</button>
+                    <button onclick="openModal()" class="bg-stroy-accent hover:bg-stroy-accentHover text-stroy-dark px-6 py-3 font-bold text-sm uppercase tracking-wider transition-transform hover:-translate-y-0.5">
+                        Рассчитать смету
+                    </button>
+                </div>
+
+                <!-- Mobile btn -->
+                <button id="mobile-menu-btn" class="md:hidden text-white p-2"><i class="ph ph-list text-3xl"></i></button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stroy-gray border-b border-gray-800 absolute w-full">
+            <div class="px-4 py-6 flex flex-col gap-4 text-center">
+                <button onclick="navigate('page-home')" class="text-lg font-bold uppercase tracking-wide text-white">Главная</button>
+                <button onclick="navigate('page-approach')" class="text-lg font-bold uppercase tracking-wide text-white">Подход</button>
+                <button onclick="navigate('page-portfolio')" class="text-lg font-bold uppercase tracking-wide text-white">Объекты</button>
+                <button onclick="navigate('page-contacts')" class="text-lg font-bold uppercase tracking-wide text-white">Контакты</button>
+                <a href="tel:+74959999999" class="text-xl font-bold text-stroy-accent mt-2">+7 (495) 999-99-99</a>
+                <button onclick="openModal()" class="w-full bg-stroy-accent text-stroy-dark px-6 py-4 font-bold uppercase tracking-wider mt-2">Вызвать замерщика</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-24">
+        
+        <!-- СТРАНИЦА 1: ГЛАВНАЯ -->
+        <div id="page-home" class="page-view active">
+            <section class="relative py-20 lg:py-32 min-h-[calc(100vh-96px)] flex items-center clip-path-slant bg-stroy-gray">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Интерьер" class="w-full h-full object-cover opacity-20 grayscale">
+                    <div class="absolute inset-0 bg-gradient-to-r from-stroy-dark via-stroy-dark/90 to-transparent"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 border border-stroy-accent/30 bg-stroy-accent/10 text-stroy-accent text-xs font-bold uppercase tracking-widest mb-8">
+                            <i class="ph-fill ph-check-circle"></i> Гарантия по договору 3 года
+                        </div>
+                        <h1 class="text-5xl lg:text-7xl font-extrabold mb-8 leading-none uppercase tracking-tight">
+                            Точная <span class="text-stroy-accent">инженерия</span><br> вашего ремонта
+                        </h1>
+                        <p class="text-gray-400 text-lg lg:text-xl mb-10 leading-relaxed max-w-2xl">
+                            Комплексный ремонт квартир бизнес-класса. Без отклонений от сметы. Строгий технический надзор на каждом этапе.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="openModal()" class="bg-stroy-accent hover:bg-stroy-accentHover text-stroy-dark px-8 py-5 font-bold uppercase tracking-wider transition-colors text-center">
+                                Получить расчет стоимости
+                            </button>
+                            <button onclick="navigate('page-portfolio')" class="border border-gray-600 hover:border-white text-white px-8 py-5 font-bold uppercase tracking-wider transition-colors text-center flex items-center justify-center gap-2">
+                                Смотреть работы <i class="ph ph-arrow-down-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-8 mt-20 border-t border-gray-800 pt-10">
+                        <div><div class="text-3xl font-bold text-white mb-1">45 дней</div><div class="text-gray-500 text-sm uppercase tracking-wide">Средний срок</div></div>
+                        <div><div class="text-3xl font-bold text-white mb-1">0 ₽</div><div class="text-gray-500 text-sm uppercase tracking-wide">Скрытых платежей</div></div>
+                        <div class="hidden md:block"><div class="text-3xl font-bold text-white mb-1">>150</div><div class="text-gray-500 text-sm uppercase tracking-wide">Сданных объектов</div></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- СТРАНИЦА 2: ПОДХОД -->
+        <div id="page-approach" class="page-view">
+            <section class="py-24 bg-stroy-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-16">
+                        <h2 class="text-4xl font-extrabold uppercase tracking-tight mb-4">Почему выбирают нас</h2>
+                        <div class="w-20 h-1.5 bg-stroy-accent"></div>
+                        <p class="mt-6 text-gray-400 max-w-2xl text-lg">Мы полностью меняем представление о ремонте. Никакой грязи, срыва сроков и пропавших строителей.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-stroy-gray p-8 border border-gray-800 hover:border-stroy-accent transition-colors duration-300">
+                            <i class="ph ph-file-text text-5xl text-stroy-accent mb-6"></i>
+                            <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Фиксированная смета</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Стоимость работ фиксируется в договоре и не меняется ни на рубль в процессе ремонта.</p>
+                        </div>
+                        <div class="bg-stroy-gray p-8 border border-gray-800 hover:border-stroy-accent transition-colors duration-300">
+                            <i class="ph ph-eye text-5xl text-stroy-accent mb-6"></i>
+                            <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Камеры на объекте</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Круглосуточный видеодоступ к вашей квартире через приложение. Контролируйте с дивана.</p>
+                        </div>
+                        <div class="bg-stroy-gray p-8 border border-gray-800 hover:border-stroy-accent transition-colors duration-300">
+                            <i class="ph ph-users-three text-5xl text-stroy-accent mb-6"></i>
+                            <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Узкие спецы</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Никаких "мастеров на все руки". Электрику делает электрик, плитку кладет плиточник.</p>
+                        </div>
+                        <div class="bg-stroy-gray p-8 border border-gray-800 hover:border-stroy-accent transition-colors duration-300">
+                            <i class="ph ph-shield-check text-5xl text-stroy-accent mb-6"></i>
+                            <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Снабжение</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Берем на себя всю логистику и закупку черновых материалов со скидками от партнеров до 20%.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- СТРАНИЦА 3: ПОРТФОЛИО -->
+        <div id="page-portfolio" class="page-view">
+            <section class="py-24 bg-stroy-gray">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center">
+                    <h2 class="text-4xl font-extrabold uppercase tracking-tight mb-4">Сданные объекты</h2>
+                    <div class="w-20 h-1.5 bg-stroy-accent mx-auto"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4 sm:px-6 lg:px-8">
+                    <div class="relative h-[400px] group overflow-hidden cursor-pointer border border-gray-800">
+                        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-40">
+                        <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition duration-300">
+                            <div class="text-stroy-accent font-bold mb-1 uppercase tracking-wider">ЖК "Символ"</div>
+                            <div class="text-white text-sm">Капитальный ремонт, 85 м²</div>
+                        </div>
+                    </div>
+                    <div class="relative h-[400px] group overflow-hidden cursor-pointer border border-gray-800">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-40">
+                        <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition duration-300">
+                            <div class="text-stroy-accent font-bold mb-1 uppercase tracking-wider">ЖК "Сердце Столицы"</div>
+                            <div class="text-white text-sm">Дизайнерский ремонт, 110 м²</div>
+                        </div>
+                    </div>
+                    <div class="relative h-[400px] group overflow-hidden cursor-pointer border border-gray-800">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745a872f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-40">
+                        <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition duration-300">
+                            <div class="text-stroy-accent font-bold mb-1 uppercase tracking-wider">ЖК "Небо"</div>
+                            <div class="text-white text-sm">Кухня-гостиная, сложные инженерные узлы</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- СТРАНИЦА 4: КОНТАКТЫ И КАРТА -->
+        <div id="page-contacts" class="page-view">
+            <section class="py-24 bg-stroy-dark border-t border-gray-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12">
+                        <h2 class="text-4xl font-extrabold uppercase tracking-tight mb-4">Наш офис</h2>
+                        <div class="w-20 h-1.5 bg-stroy-accent"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-gray-800 bg-stroy-gray">
+                        
+                        <!-- Информация -->
+                        <div class="p-10 lg:p-16 flex flex-col justify-center">
+                            <h3 class="text-2xl font-extrabold uppercase mb-8">Свяжитесь с нами</h3>
+                            
+                            <div class="space-y-8 mb-10 text-lg">
+                                <div class="flex items-start gap-4">
+                                    <i class="ph ph-map-pin text-3xl text-stroy-accent"></i>
+                                    <div>
+                                        <div class="font-bold text-white mb-1 uppercase tracking-wide">Адрес офиса</div>
+                                        <div class="text-gray-400">г. Москва, Строительный проезд, д. 5, БЦ "Инженер"</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <i class="ph ph-phone text-3xl text-stroy-accent"></i>
+                                    <div>
+                                        <div class="font-bold text-white mb-1 uppercase tracking-wide">Единый телефон</div>
+                                        <a href="tel:+74959999999" class="text-stroy-accent hover:text-white transition">+7 (495) 999-99-99</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <i class="ph ph-envelope-simple text-3xl text-stroy-accent"></i>
+                                    <div>
+                                        <div class="font-bold text-white mb-1 uppercase tracking-wide">Электронная почта</div>
+                                        <a href="mailto:info@prostranstvo.ru" class="text-gray-400 hover:text-white transition">info@prostranstvo.ru</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button onclick="openModal()" class="w-full bg-stroy-accent hover:bg-stroy-accentHover text-stroy-dark font-bold uppercase tracking-wider py-4 transition-colors">
+                                Вызвать инженера на замер
+                            </button>
+                        </div>
+
+                        <!-- Инвертированная темная карта -->
+                        <div class="h-[400px] lg:h-auto w-full dark-map border-l border-gray-800">
+                            <!-- Карта Москвы -->
+                            <iframe src="https://yandex.ru/map-widget/v1/?ll=37.622504%2C55.753215&z=11&l=map" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="position:absolute; top:0; left:0; width:100%; height:100%;"></iframe>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer (Сквозной) -->
+    <footer class="bg-stroy-dark border-t border-gray-900 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-stroy-accent flex items-center justify-center font-bold text-stroy-dark text-sm">ПР</div>
+                <div class="font-bold tracking-widest uppercase text-white">Пространство</div>
+            </div>
+            <div class="text-gray-500 text-sm">© 2024 Все права защищены. Комплексный ремонт квартир.</div>
+            <div class="flex gap-4">
+                <a href="#" class="text-gray-500 hover:text-stroy-accent transition"><i class="ph ph-telegram-logo text-2xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-stroy-accent transition"><i class="ph ph-whatsapp-logo text-2xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal (Сквозная) -->
+    <div id="cta-modal" class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div class="bg-stroy-gray border border-stroy-accent p-8 w-full max-w-md relative transform scale-95 transition-transform duration-300" id="modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition"><i class="ph ph-x text-2xl"></i></button>
+            <h3 class="text-2xl font-extrabold uppercase mb-2">Рассчитать смету</h3>
+            <p class="text-gray-400 text-sm mb-6">Оставьте номер, инженер свяжется с вами для бесплатной консультации.</p>
+            
+            <form onsubmit="submitForm(event)" class="space-y-4">
+                <input type="text" placeholder="Имя" required class="w-full bg-stroy-dark border border-gray-800 focus:border-stroy-accent text-white p-4 outline-none transition">
+                <input type="tel" placeholder="Номер телефона" required class="w-full bg-stroy-dark border border-gray-800 focus:border-stroy-accent text-white p-4 outline-none transition">
+                <button type="submit" class="w-full bg-stroy-accent hover:bg-stroy-accentHover text-stroy-dark font-bold uppercase tracking-wider py-4 transition-colors mt-2">Получить расчет</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SPA Scripts -->
+    <script>
+        function navigate(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.target === pageId) {
+                    link.classList.add('text-stroy-accent');
+                    link.classList.remove('text-gray-400');
+                } else {
+                    link.classList.remove('text-stroy-accent');
+                    link.classList.add('text-gray-400');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+        const modal = document.getElementById('cta-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+
+        modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = "ЗАЯВКА ОТПРАВЛЕНА!";
+            btn.classList.replace('bg-stroy-accent', 'bg-green-600');
+            btn.classList.replace('hover:bg-stroy-accentHover', 'hover:bg-green-500');
+            btn.classList.replace('text-stroy-dark', 'text-white');
+            
+            setTimeout(() => {
+                closeModal();
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.classList.replace('bg-green-600', 'bg-stroy-accent');
+                btn.classList.replace('hover:bg-green-500', 'hover:bg-stroy-accentHover');
+                btn.classList.replace('text-white', 'text-stroy-dark');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
